@@ -123,6 +123,8 @@ const start = event => {
     document.body.appendChild(frame)
 }
 document.querySelector('form').addEventListener('submit', start)
+// index.html disables Start until this handler is attached, so that no click submits the form natively.
+if (!workerBuild) element('start').disabled = false
 element('cancel').addEventListener('click', () => {
     if (!active) return
     element('cancel').disabled = true
