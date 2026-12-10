@@ -12,6 +12,7 @@
 
 // The registry belongs to one browser module instance. Each application admits
 // one active run; a second registration cannot replace its cancellation target.
+// clang-format off
 EM_JS(int, cobalt_register_run, (const char* key, void* state), {
     const runs =
         (Module.webcppCobaltActiveRuns || (Module.webcppCobaltActiveRuns = Object.create(null)));
@@ -22,7 +23,9 @@ EM_JS(int, cobalt_register_run, (const char* key, void* state), {
     runs[name] = state;
     return 1;
 });
+// clang-format on
 
+// clang-format off
 EM_JS(void, cobalt_unregister_run, (const char* key, void* state), {
     const runs = Module.webcppCobaltActiveRuns;
     const name = UTF8ToString(key);
@@ -30,11 +33,14 @@ EM_JS(void, cobalt_unregister_run, (const char* key, void* state), {
         delete runs[name];
     }
 });
+// clang-format on
 
+// clang-format off
 EM_JS(void*, cobalt_find_run, (const char* key), {
     const runs = Module.webcppCobaltActiveRuns;
     return runs ? (runs[UTF8ToString(key)] || 0) : 0;
 });
+// clang-format on
 #endif
 
 class active_run {
