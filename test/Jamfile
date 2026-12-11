@@ -128,6 +128,18 @@ for local build in debug release
         .asyncify += $(name) ;
     }
 }
+# A cobalt::thread's wait shorter than a millisecond suspends its worker, on
+# both variants, under node; the lane browser-workers runs it in Chrome.
+for local handling in on off
+{
+    local name = worker_short_waits_exceptions_$(handling) ;
+    local requirements = <library>/webcpp/cobalt//core <library>/webcpp//node-test
+      <threading>multi <linkflags>-sPTHREAD_POOL_SIZE=1 <exception-handling>$(handling) ;
+    webcpp.run $(name) : worker_short_waits_test.cpp : $(requirements) : emscripten ;
+    webcpp.run $(name)_asyncify : worker_short_waits_test.cpp
+      : $(requirements) <webcpp-suspend>asyncify : emscripten ;
+    .asyncify += $(name)_asyncify ;
+}
 webcpp.lane asyncify : $(.asyncify) : emscripten ;
 build-project wasip2 ;
 build-project tls ;
