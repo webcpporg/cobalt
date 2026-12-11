@@ -22,6 +22,9 @@ commit `8b1cecba91d0e868ee0947b40fb04e3594680297`.
 - Preserve Asio's configurable default of 100 handlers per browser turn. The
   runner and the checked Emscripten run(task) helper use webcpp::asio::io_context;
   both paths need separate evidence. Native/WASI run(task) stays upstream.
+  A cobalt::thread keeps the backend's io_context: webcpp::asio::io_context
+  runs only on the thread that constructs it, and the creator constructs a
+  thread's.
 - Preserve the nonfatal no-exceptions warning for
   https://github.com/boostorg/cobalt/issues/287. Do not ban all no-exceptions code
   or claim every pending-task move is safe merely because a timer test passed.

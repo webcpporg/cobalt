@@ -23,7 +23,7 @@ webcpp.drive browser_cobalt_worker : ../cobalt_thread_test.cpp
 # A cobalt::thread's wait shorter than a millisecond suspends its worker.
 webcpp.drive browser_cobalt_worker_short_waits : ../worker_short_waits_test.cpp
   : <threading>multi <webcpp-drive-timeout>60 <library>/webcpp/cobalt//core
-    <library>/webcpp//node-test <linkflags>-sPTHREAD_POOL_SIZE=1
+    <library>/webcpp//node-test <linkflags>-sPTHREAD_POOL_SIZE=1 <linkflags>-Wl,--wrap=select
   : ../../../asio/test/browser/run.mjs : --mode workers ;
 webcpp.lane browser-workers : browser_cobalt_worker browser_cobalt_worker_short_waits
   : emscripten ;

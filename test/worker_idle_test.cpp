@@ -6,8 +6,8 @@
 
 // A cobalt::thread on Emscripten that has no timer waits in a condition variable, not in the
 // reactor: main destroys it, which stops and joins it, without returning to its event loop. A
-// wait in the reactor ends through the main thread's event loop, so the join would never return;
-// the rounding of the thread's waits (detail/browser_waits.hpp) must not put it there.
+// wait in the reactor ends through the main thread's event loop, so the join would never return:
+// asio's rounding of a reactor's waits must not give the thread a reactor that it does not use.
 #include <webcpp/cobalt/channel.hpp>
 #include <webcpp/cobalt/this_coro.hpp>
 #include <webcpp/cobalt/thread.hpp>

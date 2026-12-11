@@ -131,16 +131,18 @@ for local build in debug release
 # A cobalt::thread under node, on both variants: its wait shorter than a
 # millisecond suspends its worker (the lane browser-workers runs that in
 # Chrome), and one that has no timer is joined while it is idle.
+local linkflags-worker_short_waits = <linkflags>-Wl,--wrap=select ;
 for local test in worker_short_waits worker_idle
 {
     for local handling in on off
     {
         local name = $(test)_exceptions_$(handling) ;
         local requirements = <library>/webcpp/cobalt//core <library>/webcpp//node-test
-          <threading>multi <linkflags>-sPTHREAD_POOL_SIZE=1 <exception-handling>$(handling) ;
+          <threading>multi <linkflags>-sPTHREAD_POOL_SIZE=1 $(linkflags-$(test))
+          <exception-handling>$(handling) ;
         webcpp.run $(name) : $(test)_test.cpp : $(requirements) : emscripten ;
         webcpp.run $(name)_asyncify : $(test)_test.cpp
-          : $(requirements) <webcpp-suspend>asyncify : emscripten ;
+          : $(requirements) <toolset>emscripten:<webcpp-suspend>asyncify : emscripten ;
         .asyncify += $(name)_asyncify ;
     }
 }
