@@ -111,6 +111,11 @@ still blocks its thread. JSPI delegates suspension to the engine; Asyncify uses
 instrumented Wasm. Availability, stack requirements and performance are separate
 from Cobalt's coroutine semantics.
 
+In a threaded browser build the timers of a `cobalt::thread` sleep whole milliseconds,
+rounded up, as those of every asio context there do: a timer is up to 1 ms
+late and never early, and the worker suspends meanwhile. The test
+`worker_short_waits` holds it.
+
 An upstream example depending on a native signal, Unix socket, filesystem,
 blocking thread or TCP listener may require an explicit host counterpart.
 The matrix identifies that adaptation instead of promising identical facilities
