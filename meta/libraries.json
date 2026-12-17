@@ -12,7 +12,7 @@
     "maintainers": [
         "R <github.overboard312@passmail.net>"
     ],
-    "cxxstd": "20",
+    "cxxstd": "23",
     "port-of": null,
     "kind": "wrapper"
 }

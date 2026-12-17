@@ -52,7 +52,7 @@ assert distribution.version == lock["nanobind_version"]
 module = output / ("boost_cobalt_example_python" + sysconfig.get_config_var("EXT_SUFFIX"))
 command = [
     args.compiler,
-    "-std=c++20",
+    "-std=c++23",
     "-O3",
     "-DNDEBUG",
     "-fPIC",

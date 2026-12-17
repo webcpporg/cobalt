@@ -12,7 +12,7 @@
 :example-caption!:
 :attribute-missing: warn
 
-`webcpp::cobalt` makes Boost.Cobalt-style {cpp}20 applications usable in browsers
+`webcpp::cobalt` makes Boost.Cobalt-style {cpp}23 applications usable in browsers
 through Emscripten and in WASIp2/P3 runtimes such as Wasmtime. JSPI and Asyncify
 are Emscripten suspension variants; they are not WASI versions. Cobalt supplies
 coroutines and asynchronous composition, while Asio supplies the executor and I/O.
@@ -26,7 +26,7 @@ The <<cobalt-profiles>> distinguishes target facilities from runtime permission.
 == Tutorial: await a timer
 
 Use the library at `libs/cobalt` in the WebCPP superproject, matching Boost 1.92
-headers and a configured {cpp}20 compiler. The application writes `co_main`;
+headers and a configured {cpp}23 compiler. The application writes `co_main`;
 the separately linked runner owns `main` and drives its executor.
 
 [source,cpp]
