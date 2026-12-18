@@ -14,16 +14,14 @@ do not certify the new source layout. The independent whole-candidate review
 and its correction reviews accompany the local lint gate. Remote CI has separate
 evidence; a local review is not a remote CI verdict.
 
-Native identity preserves Boost 1.92 defects outside the corrected SSL wrapper.
-The `upstream-limitations` lane records precise failures for composed accept and
-composition cancellation. Its output says `UPSTREAM-LIMITATION`; a passing
-negative probe means the limitation was reproduced, not that cancellation works.
-An unexpected exit, diagnostic or newly fixed upstream behavior fails the probe
-and requires the compatibility record to be revisited.
+Boost 1.93 propagates cancellation through composed operations. Both
+`cobalt_accept_cancel` and `composition_contracts` now require successful
+cancellation on native targets as well as WASI. The native and WASI
+`udp_v6` tests check the UDP protocol constant and exchange IPv6 datagrams
+with that same protocol. These cases replace the Boost 1.92 negative probes.
 
 The finite echo counterpart uses `accept(socket&)`, which forwards cancellation
-directly to the pending accept. It avoids Boost 1.92's composed accept limitation
-without changing native types or sources. Its TCP driver checks concurrent
+directly to the pending accept. Its TCP driver checks concurrent
 traffic, EOF, cancellation before any connection, cancellation with a live
 session, peer reset after a confirmed echo and invalid arguments. Both
 cancellation cases require the server to finish normally and report its exact

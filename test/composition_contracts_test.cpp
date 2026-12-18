@@ -54,6 +54,13 @@ private:
     }
 };
 
+// GCC 14 misidentifies Cobalt's coroutine frame allocator in these two
+// coroutines (boostorg/cobalt#7). The test counts live bytes across both.
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 14
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmismatched-new-delete"
+#endif
+
 struct composed_wait final : cobalt::op<boost::system::error_code, int> {
     asio::steady_timer& timer;
     int& starts;
@@ -89,6 +96,10 @@ cobalt::promise<boost::system::error_code> allocated_wait(
     resumed = true;
     co_return error;
 }
+
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 14
+#pragma GCC diagnostic pop
+#endif
 
 struct suspended_frame {
     struct promise_type {

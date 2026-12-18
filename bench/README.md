@@ -2,7 +2,7 @@
 
 These manual experiments are not conformance tests and are not CI lanes. They
 compare the shipped Asio and Cobalt interfaces on the same machine. The native
-interfaces use Boost 1.92; Wasm uses the explicit WebCPP backend. The HTTP workload
+interfaces use Boost 1.93; Wasm uses the explicit WebCPP backend. The HTTP workload
 parses an identical Beast response in memory. It does not measure network latency.
 
 Build the empty runner, workload and instrumented workload separately. Every

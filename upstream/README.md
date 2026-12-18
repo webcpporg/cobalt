@@ -3,7 +3,7 @@
 Consumers compile the files already in this repository. They do not run `sync.py`,
 apply patches, modify Boost, or select an alternative `boost/` include directory.
 
-`pin.json` records the Boost 1.92 inputs by SHA-256. The correction bundles
+`pin.json` records the Boost 1.93 inputs by SHA-256. The correction bundles
 retain their original before/after hashes. `sync.py` verifies those inputs, applies
 the reviewed corrections in a temporary maintainer directory, relocates Wasm
 namespaces/includes/macros, and writes `generated.json` with output hashes.
@@ -21,22 +21,27 @@ CMake and B2 consumers use the same source inventory.
   state and cancellation failures were reproduced. `detail/native_ssl.hpp` and
   `src/native_ssl.cpp` contain the corrected SSL state machine over native Boost.
   The separately maintained native SSL transfer adapter uses Asio's composed
-  operations so the original Cobalt composition bug cannot drop cancellation.
+  operations and preserves the completion handler's cancellation association.
   It applies to the concrete SSL type, not to I/O erased to Boost's generic stream.
 - `adaptations/sbo_resource.hpp` preserves bounded initial alignment and delegates
   over-aligned requests to the upstream resource. Native upstream sources are not
   changed by this Wasm correction.
 - `write-at-contract` corrects the `write_at` constraint to accept `write_at_op`,
   the operation returned by `random_access_file::write_some_at`. The original
-  Boost 1.92 constraint expects `write_op` and rejects a valid file consumer.
+  Boost 1.93 constraint expects `write_op` and rejects a valid file consumer.
   This correction applies only to the shipped Wasm implementation.
 
 - `ssl-move` rebinds the socket facade to the destination SSL layer while
   preserving handshake state. Move construction requires no outstanding or lazy
   operation referring to either object; copy and assignment remain unavailable.
-- `udp-v6-protocol` fixes the Wasm IPv6 datagram constant to select UDP instead
-  of ICMP. Native identity keeps Boost's original constant, with a runtime probe
-  and an explicit correct-protocol control.
+
+Boost 1.93 upstream now provides the UDP protocol constant for `io::udp_v6`
+and the cancellation association for `composition_promise`. The previous
+`udp-v6-protocol` patch and the corresponding `cobalt-common` hunk are
+retired. Both native and Wasm use the upstream implementations.
+
+The immutable examples and pre-extraction benchmark records retain the
+Boost 1.92 source identifiers used when collecting that evidence.
 
 Regenerate from the exact upstream inputs:
 

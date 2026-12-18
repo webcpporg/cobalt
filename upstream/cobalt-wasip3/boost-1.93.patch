@@ -1,6 +1,6 @@
 --- a/boost/cobalt/io/acceptor.hpp
 +++ b/boost/cobalt/io/acceptor.hpp
-@@ -54,6 +54,7 @@
+@@ -55,6 +55,7 @@
      stream_socket sock_{acceptor_.get_executor()};
    };
  
@@ -8,7 +8,7 @@
    struct BOOST_COBALT_IO_DECL accept_seq_packet_op final : op<system::error_code, seq_packet_socket>
    {
      void initiate(completion_handler<system::error_code, seq_packet_socket> h) override;
-@@ -66,6 +67,8 @@
+@@ -67,6 +68,8 @@
      seq_packet_socket sock_{acceptor_.get_executor()};
    };
  
@@ -17,7 +17,7 @@
  
    struct BOOST_COBALT_IO_DECL wait_op final : op<system::error_code>
    {
-@@ -94,12 +97,15 @@
+@@ -95,12 +98,15 @@
      return accept_stream_op{acceptor_};
    }
  
@@ -56,7 +56,7 @@
 +++ b/boost/cobalt/io/endpoint.hpp
 @@ -118,10 +118,13 @@
  constexpr static_protocol<BOOST_ASIO_OS_DEF(AF_INET),   BOOST_ASIO_OS_DEF(SOCK_DGRAM),  BOOST_ASIO_OS_DEF(IPPROTO_UDP)>  udp_v4{};
- constexpr static_protocol<BOOST_ASIO_OS_DEF(AF_INET6),  BOOST_ASIO_OS_DEF(SOCK_DGRAM),  BOOST_ASIO_OS_DEF(IPPROTO_ICMP)> udp_v6{};
+ constexpr static_protocol<BOOST_ASIO_OS_DEF(AF_INET6),  BOOST_ASIO_OS_DEF(SOCK_DGRAM),  BOOST_ASIO_OS_DEF(IPPROTO_UDP)>  udp_v6{};
  constexpr static_protocol<BOOST_ASIO_OS_DEF(AF_UNSPEC), BOOST_ASIO_OS_DEF(SOCK_DGRAM),  BOOST_ASIO_OS_DEF(IPPROTO_ICMP)> icmp  {};
 +#if defined(BOOST_ASIO_HAS_LOCAL_SOCKETS)
  constexpr static_protocol<AF_UNIX,                      BOOST_ASIO_OS_DEF(SOCK_STREAM)>    local_stream   {};
@@ -182,7 +182,7 @@
  #endif //BOOST_COBALT_THREAD_HPP
 --- a/libs/cobalt/src/io/acceptor.cpp
 +++ b/libs/cobalt/src/io/acceptor.cpp
-@@ -43,11 +43,14 @@
+@@ -52,11 +52,14 @@
    co_return {ec, std::move(sock_)};
  }
  
@@ -199,7 +199,7 @@
  {
 --- a/libs/cobalt/src/io/endpoint.cpp
 +++ b/libs/cobalt/src/io/endpoint.cpp
-@@ -25,11 +25,14 @@
+@@ -26,11 +26,14 @@
  {
  
  static_assert(std::is_standard_layout_v<endpoint>);
@@ -214,7 +214,7 @@
  std::size_t tag_invoke(make_endpoint_tag<AF_UNIX>,
                         asio::detail::socket_addr_type* base,
                         std::string_view sv)
-@@ -52,6 +55,8 @@
+@@ -53,6 +56,8 @@
      return nullptr;
    return reinterpret_cast<const local_endpoint*>(addr);
  }

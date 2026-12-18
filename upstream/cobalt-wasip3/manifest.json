@@ -1,17 +1,17 @@
 {
-  "boost_version": 109200,
+  "boost_version": 109300,
   "files": {
     "boost/cobalt/io/acceptor.hpp": {
-      "before": "d4288bd7bfd6953c15fdfac09a8caff56c7e78fceebe2c5b9f232daff8736c18",
-      "after": "33c3aa0fa45184a555353153c08f4950b81209221791ec43759ab783fc7ba6fd"
+      "before": "56aadec3fb2cd8aa3c516c8c46abf155d416fd325f84e2ee3ccc1bb5b9170584",
+      "after": "3425b921e01365928ccb5511b964cdc5a6932e31d201b52ca9da3b5019eed953"
     },
     "boost/cobalt/io/datagram_socket.hpp": {
       "before": "d7779550e83648e7c4e5c2224ada99b2a7d9766adf6411107570eca173865e83",
       "after": "b60aa660ce9d181967c4369f73a5c8d069d9ee189082d19f033f7cce80c3d0db"
     },
     "boost/cobalt/io/endpoint.hpp": {
-      "before": "ab852f4996a2c1078bf79198daec50a5fd5acbefa000a3ab3065b58ce334e595",
-      "after": "5b915d39de36a0291eb1e8fc82f21342f9a6cb3cd64150f0a82f63cc334c219e"
+      "before": "a8171749c0a64a26e5fa8cd818b67e275bcc918c3777fa4bf365f0ac20e14703",
+      "after": "d726410efbc15f7cea7cfc9ce45a851295e217d0baa6f5f9ee0876dedf0e7b08"
     },
     "boost/cobalt/io/seq_packet_socket.hpp": {
       "before": "75dc97e20b798fc6b6cd159c780d3eb44834fa3b7438e13f3715b3b98ec333ff",
@@ -34,12 +34,12 @@
       "after": "75ce0daf18d95198901180811457e765b29dec0a616cc0d34e9477184fdd520a"
     },
     "libs/cobalt/src/io/acceptor.cpp": {
-      "before": "d52e42c21036881779f2064cb99a584e33d1cc062402bc45dce56aa6cfcc57d4",
-      "after": "352b56a65b37f1dbdefd18be99df851a850387c76c5286262d8439e29d271bf0"
+      "before": "f03e2f8f2c3ebbcc758fb2062af4416ccb46cf6f794b80a0d89268d358eb516c",
+      "after": "ae172f5843131cce14e66378391151710ac5aa4908b4c387b15327d16e904e5f"
     },
     "libs/cobalt/src/io/endpoint.cpp": {
-      "before": "00b80c29337991bb81863cd9f666bf6c6ce2b1001a0b0e296f053734da5af51b",
-      "after": "ba0dabaf0b557cebf02223b78b1610e0bedef0b5ce372d006b783d9bc9f6d8cf"
+      "before": "4ef87bb05a2cb3ff7f936f86ba73dffcaabcdc1cf658f8f519ce63652374cae5",
+      "after": "5fa7a4a2793203418971a6fde3784c5ce3d16274705cfc46e8d47af8ab5cb312"
     }
   }
 }

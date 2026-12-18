@@ -84,7 +84,7 @@ def outputs(headers: Path, sources: Path) -> dict[str, bytes]:
         path = (headers if name.startswith("boost/") else sources) / name
         data = path.read_bytes()
         if digest(data) != expected:
-            raise ValueError("upstream file differs from pinned Cobalt 1.92: " + name)
+            raise ValueError("upstream file differs from pinned Cobalt 1.93: " + name)
         original[name] = data
     adapted = dict(original)
     with tempfile.TemporaryDirectory(prefix="webcpp-cobalt-import-") as temporary:
@@ -100,7 +100,7 @@ def outputs(headers: Path, sources: Path) -> dict[str, bytes]:
                 if digest((stage / name).read_bytes()) != hashes["before"]:
                     raise ValueError("correction input differs: " + name)
             subprocess.run(
-                ["git", "apply", "--no-index", str(bundle / "boost-1.92.patch")],
+                ["git", "apply", "--no-index", str(bundle / "boost-1.93.patch")],
                 cwd=stage,
                 check=True,
                 capture_output=True,
@@ -286,7 +286,7 @@ def outputs(headers: Path, sources: Path) -> dict[str, bytes]:
     # These POSIX APIs do not become browser facilities merely because libc
     # declares some related types. Public headers diagnose unsupported use.
     browser_extra = []
-    contract = {"schema": 1, "boost_version": "1.92.0", "profiles": {}}
+    contract = {"schema": 1, "boost_version": "1.93.0", "profiles": {}}
     for target in ("native", "wasip2", "wasip3", "emscripten"):
         directory = "native" if target == "native" else "wasm"
         contract["profiles"][target] = {

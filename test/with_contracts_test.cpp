@@ -50,7 +50,7 @@ cobalt::promise<void> use_resource([[maybe_unused]] resource& value) {
 }  // namespace
 
 #ifdef WEBCPP_TARGET_NATIVE
-// Boost 1.92 binds an rvalue cleanup argument to an lvalue in two overloads.
+// Boost 1.93 binds an rvalue cleanup argument to an lvalue in two overloads.
 // expected-error@* 2 {{rvalue reference to type}}
 #endif
 

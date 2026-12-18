@@ -2,8 +2,8 @@
 
 Read the superproject's [AGENTS.md](../../AGENTS.md) and
 [CODING-GUIDELINES.md](../../CODING-GUIDELINES.md) first. This library is the
-independent wrapper and compiled integration of Boost.Cobalt 1.92.0, upstream
-commit `8b1cecba91d0e868ee0947b40fb04e3594680297`.
+independent wrapper and compiled integration of Boost.Cobalt 1.93.0, upstream
+commit `028b8605b5ac6e32ad342ac0b9ec0839924f91eb`.
 
 - Owner direction on 2026-11-06 supersedes the original namespace/overlay design:
   native public types must be the actual Boost types, while Wasm adaptations are

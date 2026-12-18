@@ -8,7 +8,7 @@ import webcpp ;
 import feature ;
 import webcpp-target ;
 
-# Native types remain Boost 1.92, including its missing no-EH promise hook.
+# Native types remain Boost 1.93, including its missing no-EH promise hook.
 # Keep this one diagnostic visible but nonfatal in runtime test consumers.
 # No library usage requirement or other warning is weakened.
 rule native-upstream-diagnostic ( properties * )
@@ -57,7 +57,8 @@ webcpp.run udp_v6 : udp_v6_test.cpp
 webcpp.run cobalt_io : cobalt_io_test.cpp
   : <library>/webcpp/cobalt//cobalt : native wasip2 wasip3 ;
 webcpp.run cobalt_accept_cancel : cobalt_accept_cancel_test.cpp
-  : <library>/webcpp/cobalt//cobalt : wasip2 wasip3 ;
+  : <library>/webcpp/cobalt//cobalt <conditional>@native-main-supported
+  : native wasip2 wasip3 ;
 webcpp.run cobalt_wasi : cobalt_test.cpp
   : <library>/webcpp/cobalt//cobalt : wasip2 wasip3 ;
 webcpp.run cobalt_thread : cobalt_thread_test.cpp
@@ -178,7 +179,8 @@ webcpp.run with_contracts : with_contracts_test.cpp
   : <library>/webcpp/cobalt//cobalt : wasip2 wasip3 emscripten ;
 
 webcpp.run composition_contracts : composition_contracts_test.cpp
-  : <library>/webcpp/cobalt//cobalt : wasip2 wasip3 emscripten ;
+  : <library>/webcpp/cobalt//cobalt <conditional>@native-main-supported
+  : native wasip2 wasip3 emscripten ;
 
 build-project descriptors ;
 build-project upstream_limits ;

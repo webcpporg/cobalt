@@ -30,7 +30,7 @@ browser's TLS implementation and trust policy, not these OpenSSL targets.
 inventory. Consumers compile these already shipped files; the maintainer-only
 `upstream/sync.py` is not a build step.
 
-Use matching Boost 1.92 headers. Compile sources and application with the same
+Use {cpp}23 and Boost 1.93.0 headers. Compile sources and application with the same
 target, exception mode, threading ABI and Cobalt configuration. For native,
 define `BOOST_COBALT_NO_LIB=1` when linking the explicit archives. The native core
 and runner use the unchanged upstream sources. The native SSL inventory selects
@@ -101,11 +101,9 @@ call `webcpp::cobalt::io::read` or `write` for complete-buffer transfers.
 These overloads preserve cancellation through Asio's composed operations.
 `read_some` and `write_some` remain primitive operations on the corrected stream.
 
-Do not erase the stream to Boost's generic I/O interface and expect this
-composition correction to follow it. That selects Boost's original generic
-`read`/`write` implementation, whose cancellation association failed the native
-regression. The wrapper's handshake state protections still apply, but this
-does not repair an upstream composition chosen through a different static type.
+Erasing the stream to Boost's generic I/O interface selects Boost's own
+`read`/`write` implementation. The wrapper still checks handshake state.
+The tests for the WebCPP transfer overloads exercise the concrete SSL type.
 
 Stream and buffer storage must outlive the pending operation. A transferred-byte
 count can be nonzero on cancellation. Terminal cancellation does not make a

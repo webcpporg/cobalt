@@ -11,6 +11,7 @@
 #include <webcpp/cobalt/detail/backend/error.hpp>
 
 #include <webcpp/asio/detail/backend/executor.hpp>
+#include <boost/system/system_error.hpp>
 
 namespace webcpp::cobalt::detail
 {

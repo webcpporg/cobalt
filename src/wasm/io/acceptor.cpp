@@ -16,12 +16,21 @@ namespace webcpp::cobalt::io
 acceptor::acceptor(const ::webcpp::cobalt::executor & exec) : acceptor_{exec} {}
 acceptor::acceptor(endpoint ep, const ::webcpp::cobalt::executor & exec) : acceptor_{exec, ep} {}
 
+::boost::system::result<void> acceptor::open(protocol_type proto)
+{
+  ::boost::system::error_code ec;
+  acceptor_.open(proto, ec);
+  return ec ? ec : ::boost::system::result<void>{};
+}
+
+
 ::boost::system::result<void> acceptor::bind(endpoint ep)
 {
   ::boost::system::error_code ec;
   acceptor_.bind(ep, ec);
   return ec ? ec : ::boost::system::result<void>{};
 }
+
 ::boost::system::result<void> acceptor::listen(int backlog)
 {
   ::boost::system::error_code ec;
