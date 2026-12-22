@@ -54,7 +54,8 @@ Do not edit generated files. Original copyright and Boost Software License
 notices remain in every derived implementation. The generator leaves the
 erased coroutine handles unnamed in the Wasm completion handler base. These
 overloads get the executor from the current thread. Typed handlers still
-read their promise. The generator also annotates
+read their promise. The task promise inspects its arguments only with PMR
+enabled, so the generator marks that pack `[[maybe_unused]]`. It also annotates
 two unused protocol tag parameters and scopes the Clang Wasm entry-point
 diagnostic; these changes do not alter their API or runtime behavior. It
 declares `[[nodiscard]]` every function of the shipped headers that returns

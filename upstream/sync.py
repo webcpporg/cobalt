@@ -171,6 +171,12 @@ def outputs(headers: Path, sources: Path) -> dict[str, bytes]:
             if text.count(erased) != 3:
                 raise ValueError("unexpected Cobalt erased-handle constructors")
             text = text.replace(erased, "completion_handler_base(std::coroutine_handle<void>,")
+        if name == "boost/cobalt/detail/task.hpp":
+            # Only PMR builds inspect the coroutine arguments for an allocator.
+            text = text.replace(
+                "task_promise(Args & ...args)",
+                "task_promise([[maybe_unused]] Args & ...args)",
+            )
         if name == "boost/cobalt/io/endpoint.hpp":
             text = text.replace(
                 "static_protocol<Family, Type, Protocol> proto,",

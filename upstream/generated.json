@@ -26,7 +26,7 @@
   "include/webcpp/cobalt/detail/backend/detail/race.hpp": "dff186c2a1fd450e4b7cb8456b32949c5463073357892bca8096d91222d4ffc5",
   "include/webcpp/cobalt/detail/backend/detail/sbo_resource.hpp": "667f1059fb0380ac99c7b41960341afc85e1a65f41bba456da088d11424ca5b6",
   "include/webcpp/cobalt/detail/backend/detail/spawn.hpp": "ae0dda4ba6505ed54155b36fe06b93125ad12a591b74d0720d726c704e542e7a",
-  "include/webcpp/cobalt/detail/backend/detail/task.hpp": "b6df0475a87817de7795a8f68784446618c1152fda1cbfdf71f7cc6403783a28",
+  "include/webcpp/cobalt/detail/backend/detail/task.hpp": "83b6aa09260b8f856e7057ece4fa425cf6753882db596e79edf82212d5778945",
   "include/webcpp/cobalt/detail/backend/detail/this_thread.hpp": "cc0bd524c575cf07003fd254bd844a24100486c44d820dbf89553f18465d953c",
   "include/webcpp/cobalt/detail/backend/detail/thread.hpp": "4cd198a6ca6c49f312fdb836665b4dc3311fc13c07f5178d92c984231b3cd869",
   "include/webcpp/cobalt/detail/backend/detail/util.hpp": "172276e8f8eb01f24f7d376e1e28ac0c78201ce4f3fbab4227ed2860b70471eb",

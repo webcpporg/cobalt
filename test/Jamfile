@@ -160,6 +160,10 @@ webcpp.run run_task : run_task_test.cpp : <library>/webcpp/cobalt//core
 explicit run_task ;
 
 webcpp.compile config : config_test.cpp : <library>/webcpp/cobalt//core ;
+# Also compile the shipped Wasm umbrella under the no-PMR consumer policy.
+webcpp.compile config_no_pmr : distribution/configuration.cpp
+  : <library>/webcpp/cobalt//core <define>BOOST_COBALT_USE_IO_CONTEXT=1
+    <define>BOOST_COBALT_NO_PMR=1 : wasip2 wasip3 emscripten ;
 webcpp.compile config_all_off : config_test.cpp
   : <library>/webcpp/cobalt//core <define>WEBCPP_NO_EXCEPTIONS ;
 webcpp.compile config_developer_defined : config_test.cpp
