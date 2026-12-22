@@ -161,7 +161,7 @@ int main(int argc, const char* const* argv) {
 #ifdef _LIBCPP_VERSION
     std::printf("exception_handling=%s standard_library=libc++ version=%d\n", handling,
                 _LIBCPP_VERSION);
-#elif defined(_GLIBCXX_RELEASE)
+#elifdef _GLIBCXX_RELEASE
     std::printf("exception_handling=%s standard_library=libstdc++ version=%d\n", handling,
                 _GLIBCXX_RELEASE);
 #else
