@@ -148,7 +148,7 @@ struct completion_handler_base
   {
   }
 
-  completion_handler_base(std::coroutine_handle<void> h,
+  completion_handler_base(std::coroutine_handle<void>,
                           completed_immediately_t * completed_immediately = nullptr)
           : executor_(::webcpp::cobalt::this_thread::get_executor()),
 #if !defined(WEBCPP_COBALT_BACKEND_NO_PMR)
@@ -185,7 +185,7 @@ struct completion_handler_base
 #endif
 
 #if !defined(WEBCPP_COBALT_BACKEND_NO_PMR)
-  completion_handler_base(std::coroutine_handle<void> h,
+  completion_handler_base(std::coroutine_handle<void>,
                           pmr::memory_resource * resource,
                           completed_immediately_t * completed_immediately = nullptr)
           : executor_(::webcpp::cobalt::this_thread::get_executor()),
@@ -195,7 +195,7 @@ struct completion_handler_base
   }
 #else
   template<typename Promise>
-  completion_handler_base(std::coroutine_handle<void> h,
+  completion_handler_base(std::coroutine_handle<void>,
                           detail::sbo_resource * resource,
                           completed_immediately_t * completed_immediately = nullptr)
       : executor_(::webcpp::cobalt::this_thread::get_executor()),

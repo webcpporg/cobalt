@@ -93,8 +93,7 @@ public:
 #endif
     {
         const auto sz = align_as_max_(size);
-        if (sz <= buffer_.avail && !buffer_.fragmented && align <= coroutine_align)
-            [[likely]] {
+        if (sz <= buffer_.avail && !buffer_.fragmented && align <= coroutine_align) [[likely]] {
             auto p = static_cast<char*>(buffer_.p) + buffer_.size - buffer_.avail;
             buffer_.avail -= sz;
             return p;

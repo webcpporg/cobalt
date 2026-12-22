@@ -164,6 +164,13 @@ def outputs(headers: Path, sources: Path) -> dict[str, bytes]:
                 "defined(__clang__) && defined(__wasip3__)",
                 "defined(__clang__) && defined(__wasm__)",
             )
+        if name == "boost/cobalt/detail/handler.hpp":
+            # The three erased-handle overloads use the thread executor. Only
+            # typed handles supply a promise, so keep their parameter names.
+            erased = "completion_handler_base(std::coroutine_handle<void> h,"
+            if text.count(erased) != 3:
+                raise ValueError("unexpected Cobalt erased-handle constructors")
+            text = text.replace(erased, "completion_handler_base(std::coroutine_handle<void>,")
         if name == "boost/cobalt/io/endpoint.hpp":
             text = text.replace(
                 "static_protocol<Family, Type, Protocol> proto,",
