@@ -321,7 +321,7 @@ struct task_promise
   }
 
   template<typename ... Args>
-  task_promise(Args & ...args)
+  task_promise([[maybe_unused]] Args & ...args)
 #if !defined(WEBCPP_COBALT_BACKEND_NO_PMR)
     : promise_memory_resource_base(detail::get_memory_resource_from_args_global(args...))
 #endif

@@ -8,6 +8,7 @@
 //
 
 #include <webcpp/cobalt/detail/backend/io/endpoint.hpp>
+#include <webcpp/asio/detail/backend/detail/socket_ops.hpp>
 #include <webcpp/asio/detail/backend/ip/address.hpp>
 
 namespace webcpp::cobalt::detail

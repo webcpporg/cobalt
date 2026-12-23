@@ -7,16 +7,16 @@ thread mode and runtime capabilities are separate choices in the support matrix.
 
 On native targets, the core coroutine and plain I/O types have the identity of
 the original Boost.Cobalt types. The compiled core and runner use unmodified
-Boost 1.92 sources. One explicit exception is `webcpp::cobalt::io::ssl`: its
+Boost 1.93 sources. One explicit exception is `webcpp::cobalt::io::ssl`: its
 corrected state machine is shipped by WebCPP on native and WASI targets because
 the upstream wrapper failed the handshake, cancellation and shutdown regression
 tests. It is a separate type from `boost::cobalt::io::ssl::stream`.
 
 The Wasm backend is shipped under library-owned paths and namespaces. B2,
 direct-compiler and CMake consumers compile those files; they never apply a patch
-or place replacement Boost headers before an installed Boost. The dated application matrix and Release measurements describe the shipped-source
-candidate. Local lint and review are complete; coordinated remote CI remains
-the publication gate.
+or place replacement Boost headers before an installed Boost. The dated application matrix
+and Release measurements describe the Boost 1.92 candidate. Revalidate each
+target before claiming equivalent results for Boost 1.93.
 
 This library was extracted from the existing Asio integration under the
 [accepted proposal](https://github.com/webcpporg/proposals/tree/main/libraries/cobalt/openspec/changes/genesis).
@@ -26,7 +26,7 @@ The independent target has its own [application matrix](doc/application-matrix.a
 certify Cobalt applications; each report names its source and runtime evidence.
 
 Develop this repository inside `libs/cobalt` of the WebCPP superproject. Its
-`Jamroot` supplies Boost 1.92 and the configured native, Emscripten or WASI toolchain.
+`Jamroot` supplies Boost 1.93 and the configured native, Emscripten or WASI toolchain.
 Canonical targets are `/webcpp/cobalt//core` for custom main,
 `/webcpp/cobalt//cobalt` for co_main, and optional `io_ssl` and `cobalt_ssl`.
 

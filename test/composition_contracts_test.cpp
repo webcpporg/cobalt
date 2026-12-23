@@ -54,6 +54,13 @@ private:
     }
 };
 
+// GCC 14 misidentifies Cobalt's coroutine frame allocator in these two
+// coroutines (boostorg/cobalt#7). The test counts live bytes across both.
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 14
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmismatched-new-delete"
+#endif
+
 struct composed_wait final : cobalt::op<boost::system::error_code, int> {
     asio::steady_timer& timer;
     int& starts;
@@ -90,6 +97,10 @@ cobalt::promise<boost::system::error_code> allocated_wait(
     co_return error;
 }
 
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 14
+#pragma GCC diagnostic pop
+#endif
+
 struct suspended_frame {
     struct promise_type {
         int& destructions;
@@ -119,6 +130,25 @@ struct suspended_frame {
 suspended_frame frame([[maybe_unused]] int& destructions, bool& ran) {
     ran = true;
     co_return;
+}
+
+void check_erased_handle(counting_resource& resource) {
+    // An erased handle has no promise to supply an executor or allocator.
+    const std::coroutine_handle<> handle = std::noop_coroutine();
+    using handler = cobalt::completion_handler<int>;
+    handler::result_type result;
+    handler first(handle, result);
+    BOOST_TEST(first.get_executor() == cobalt::this_thread::get_executor());
+    BOOST_TEST(first.get_allocator() == cobalt::this_thread::get_allocator());
+    first(42);
+    BOOST_TEST(result && std::get<0>(*result) == 42);
+
+    result.reset();
+    handler second(handle, result, &resource);
+    BOOST_TEST(second.get_executor() == cobalt::this_thread::get_executor());
+    BOOST_TEST(second.get_allocator().resource() == &resource);
+    second(17);
+    BOOST_TEST(result && std::get<0>(*result) == 17);
 }
 
 void check_frame_lifetime() {
@@ -186,6 +216,7 @@ cobalt::main co_main([[maybe_unused]] int argc, [[maybe_unused]] char** argv) {
         BOOST_TEST_EQ(resource.live_bytes, 0U);
         BOOST_TEST_EQ(completions, 1);
     }
+    check_erased_handle(resource);
     check_frame_lifetime();
     deadline.cancel();
     std::puts("cobalt: composed cancellation, allocator, executor and frame lifetime checked");

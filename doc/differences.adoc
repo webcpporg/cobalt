@@ -14,8 +14,8 @@ sources remain byte-identical. One WebCPP translation unit checks the Boost
 version while compiling the core; it adds no runtime behavior. This preserves native interoperability; it
 also preserves upstream limitations outside the separately corrected SSL wrapper.
 
-With Boost 1.92, the native limitation probes cover cancellation not reaching
-composed accept or composed waits. Further native checks reproduced `with`
+Boost 1.93 supplies the cancellation association for composed accept and
+composed waits. The native compile probes still cover `with`
 cleanup instantiation failures and a `write_at` constraint expecting `write_op`
 instead of `write_at_op`. Apple Clang 21 also diagnoses the original main and
 thread promises' missing `unhandled_exception` members when compiling without exceptions;
@@ -44,11 +44,8 @@ allocation or export a warning suppression to consumers. For an affected strict
 build, scope the diagnostic adjustment to the coroutine functions or translation
 units that reproduce it, rather than disabling allocation diagnostics globally.
 
-The original `io::udp_v6` constant also selects ICMP rather than UDP. Native
-identity preserves that defect. Use an explicit static protocol with the same
-IPv6 family and datagram type but the UDP protocol value; the `udp_v6` regression
-records the original mismatch and exchanges datagrams with that control. The
-shipped Wasm backend corrects `io::udp_v6` itself.
+Boost 1.93 also selects UDP for `io::udp_v6`. Both native and Wasm use the
+upstream protocol constant without an extra correction.
 
 After the final writer closes a native Windows pipe, Boost.Asio reports
 `broken_pipe` rather than `eof` on the next empty read. The native Cobalt pipe
@@ -57,7 +54,7 @@ https://github.com/chriskohlhoff/asio/issues/1442[Asio issue 1442]. Native POSIX
 and WASIp3 tests require `eof`; none of these paths rewrites the native error.
 
 [#cobalt-ssl-fixes]
-WebCPP fixes Boost.Cobalt 1.92 SSL wrapper defects on native and WASIp2/P3.
+WebCPP fixes Boost.Cobalt 1.93 SSL wrapper defects on native and WASIp2/P3.
 The owner approved this native exception on 2026-11-06 and retained it on
 2026-11-07. `webcpp::cobalt::io::ssl::stream` is a distinct, corrected type;
 its native SSL context and plain Asio dependencies retain Boost identity.
@@ -78,7 +75,7 @@ clears the TLS state even on error or cancellation. The precise state and retry
 contract is in <<cobalt-ssl-state>>; successful negotiation still does not replace
 the application's trust and hostname verification settings.
 
-Native complete-buffer SSL `read`/`write` overloads also fix lost cancellation by
+Native complete-buffer SSL `read`/`write` overloads preserve cancellation
 using Asio's composed operations with the completion handler's associated
 properties. This correction requires the concrete SSL type as explained in
 <<cobalt-building-ssl>>. Erasing it to Boost's generic I/O stream still selects

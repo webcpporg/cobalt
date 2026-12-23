@@ -39,9 +39,9 @@ private:
     pmr::memory_resource* upstream_;
 #endif
     constexpr std::size_t align_as_max_(std::size_t size) {
-        auto diff = size % alignof(std::max_align_t);
+        auto diff = size % coroutine_align;
         if (diff > 0)
-            return size + alignof(std::max_align_t) - diff;
+            return size + coroutine_align - diff;
         else
             return size;
     }
@@ -56,7 +56,7 @@ private:
         }
         auto space = buffer_.size;
         auto aligned = buffer_.p;
-        if (std::align(alignof(std::max_align_t), 1, aligned, space)) {
+        if (std::align(coroutine_align, 1, aligned, space)) {
             buffer_.p = aligned;
             buffer_.avail = buffer_.size = space;
         } else
@@ -95,8 +95,7 @@ public:
 #endif
     {
         const auto sz = align_as_max_(size);
-        if (sz <= buffer_.avail && !buffer_.fragmented && align <= alignof(std::max_align_t))
-            [[likely]] {
+        if (sz <= buffer_.avail && !buffer_.fragmented && align <= coroutine_align) [[likely]] {
             auto p = static_cast<char*>(buffer_.p) + buffer_.size - buffer_.avail;
             buffer_.avail -= sz;
             return p;
@@ -141,11 +140,11 @@ public:
 
 #if defined(WEBCPP_COBALT_BACKEND_NO_PMR)
     [[nodiscard]]
-    void* allocate(size_t bytes, size_t alignment = alignof(std::max_align_t)) {
+    void* allocate(size_t bytes, size_t alignment = coroutine_align) {
         return ::operator new(bytes, do_allocate(bytes, alignment));
     }
 
-    void deallocate(void* p, size_t bytes, size_t alignment = alignof(std::max_align_t)) {
+    void deallocate(void* p, size_t bytes, size_t alignment = coroutine_align) {
         return do_deallocate(p, bytes, alignment);
     }
 #endif

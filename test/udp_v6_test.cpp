@@ -15,7 +15,6 @@
 #include <array>
 #include <boost/core/lightweight_test.hpp>
 #include <chrono>
-#include <cstdio>
 #include <cstdlib>
 #include <string_view>
 
@@ -26,21 +25,10 @@ cobalt::main co_main([[maybe_unused]] int argc, [[maybe_unused]] char** argv) {
     // NOLINTNEXTLINE(readability-static-accessed-through-instance)
     const auto exec = co_await cobalt::this_coro::executor;
     const auto udp = webcpp::asio::ip::udp::v6();
-#ifdef WEBCPP_TARGET_NATIVE
-    // Native identity preserves Boost 1.92's incorrect ICMP protocol constant.
-    // The explicit protocol control proves that the OS can exchange IPv6 UDP.
-    if (!BOOST_TEST(io::udp_v6.protocol() != udp.protocol())) {
-        co_return webcpp::test::exit_status(boost::report_errors());
-    }
-    std::puts("UPSTREAM-LIMITATION Boost 1.92 udp_v6 selects ICMP; using explicit UDP control");
-    constexpr io::static_protocol<io::udp_v6.family(), io::udp_v6.type(), io::udp_v4.protocol()>
-        protocol{};
-#else
     if (!BOOST_TEST_EQ(io::udp_v6.protocol(), udp.protocol())) {
         co_return webcpp::test::exit_status(boost::report_errors());
     }
     constexpr auto protocol = io::udp_v6;
-#endif
     webcpp::asio::steady_timer watchdog(exec, std::chrono::seconds(5));
     watchdog.async_wait([](boost::system::error_code error) {
         if (!error) {

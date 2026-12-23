@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "boost_version": "1.92.0",
+  "boost_version": "1.93.0",
   "profiles": {
     "native": {
       "core": [

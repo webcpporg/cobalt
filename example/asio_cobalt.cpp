@@ -16,7 +16,7 @@
 #include <chrono>
 #include <cstdio>
 
-// Boost 1.92 intentionally omits this promise hook without exceptions. Clang
+// Boost 1.93 intentionally omits this promise hook without exceptions. Clang
 // 21 and 23 still warn at the coroutine definition even with -fno-exceptions.
 // Keep the workaround on this native example, without changing Boost's types.
 #if defined(__clang__) && defined(WEBCPP_TARGET_NATIVE) && !defined(__EXCEPTIONS)

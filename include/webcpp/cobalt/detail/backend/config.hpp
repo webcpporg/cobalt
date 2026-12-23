@@ -15,6 +15,8 @@ namespace webcpp::cobalt { using namespace ::boost; }
 #ifndef WEBCPP_COBALT_BACKEND_CONFIG_HPP
 #define WEBCPP_COBALT_BACKEND_CONFIG_HPP
 
+#include <cstddef>
+
 #if defined(BOOST_ALL_DYN_LINK) || defined(WEBCPP_COBALT_BACKEND_DYN_LINK)
 #if defined(WEBCPP_COBALT_BACKEND_SOURCE)
 #define WEBCPP_COBALT_BACKEND_DECL BOOST_SYMBOL_EXPORT
@@ -94,6 +96,21 @@ namespace pmr = boost::container::pmr;
 #if defined(WEBCPP_COBALT_BACKEND_USE_STD_PMR)
 namespace pmr = std::pmr;
 #endif
+
+// Thanks to @chriskohlhoff, asio/072ebfe83ba3869beff538b4152e784bd7814d6a
+
+#if defined(BOOST_MSVC) 
+    // Force 16-byte alignment as std::max_align_t is only 8-byte aligned on
+    // MSVC, but the compiler may emit aligned SSE stores into the storage.
+constexpr static std::size_t coroutine_align = 16;
+struct coroutine_align_t
+{
+    alignas (coroutine_align) int _; 
+};
+#else // defined(ASIO_MSVC) && !defined(__clang__)
+constexpr static std::size_t coroutine_align = alignof(std::max_align_t);
+using coroutine_align_t = std::max_align_t;
+#endif 
 
 }
 

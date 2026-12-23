@@ -7,7 +7,7 @@
 [#cobalt-configuration]
 == Configuration and deployment profiles
 
-This source distribution requires Boost 1.92.0 headers. The public configuration
+This source distribution requires Boost 1.93.0 headers. The public configuration
 rejects other Boost versions before an application can combine them with the
 pinned compiled sources, including when compiling without B2. The native core
 inventory includes `src/native_version.cpp` for the same check when only the
@@ -135,7 +135,7 @@ their no-exceptions consumers. This test-local setting is not exported by the
 library targets; external strict builds must account for the upstream diagnostic
 described in <<cobalt-differences>>.
 
-Native MSVC rejects `co_main` with exceptions disabled because Boost 1.92's
+Native MSVC rejects `co_main` with exceptions disabled because Boost 1.93's
 `main_promise` omits `unhandled_exception`. The test suite classifies that
 specific configuration as an upstream compile limitation, paired with the
 same coroutine compiling with exceptions enabled and a no-exceptions witness

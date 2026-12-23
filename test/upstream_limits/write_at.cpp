@@ -9,7 +9,7 @@
 
 void positioned_write(webcpp::cobalt::io::random_access_file& file,
                       webcpp::cobalt::io::const_buffer_sequence buffers) {
-    // Boost 1.92 requires write_op even though write_some_at returns write_at_op.
+    // Boost 1.93 requires write_op even though write_some_at returns write_at_op.
     // expected-error@+1 {{no matching function for call to 'write_at'}}
     auto operation = webcpp::cobalt::io::write_at(file, 0, buffers);
     static_cast<void>(operation);

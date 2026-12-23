@@ -9,7 +9,7 @@
 // Copyright (c) 2022 Klemens Morgenstern (klemens.morgenstern@gmx.net)
 // Distributed under the Boost Software License, Version 1.0.
 
-// Boost 1.92's entry-point setup with webcpp's bounded run loop. These definitions replace
+// Boost 1.93's entry-point setup with webcpp's bounded run loop. These definitions replace
 // Boost.Cobalt's src/main.cpp; compiling them probes the internal main_promise interface.
 #include <webcpp/asio/io_context.hpp>
 

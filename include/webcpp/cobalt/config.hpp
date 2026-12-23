@@ -16,8 +16,8 @@
 
 // Native compiled sources and the Wasm import share this exact audited baseline.
 // Check here so direct compiler builds receive the same diagnostic as B2/CMake.
-#if BOOST_VERSION != 109200
-#error "webcpp::cobalt requires Boost 1.92.0 headers matching its shipped sources"
+#if BOOST_VERSION != 109300
+#error "webcpp::cobalt requires Boost 1.93.0 headers matching its shipped sources"
 #endif
 
 // Preserve Boost's build-wide configuration vocabulary. Native source files
