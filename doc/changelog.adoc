@@ -14,6 +14,12 @@ Changes prepared for WebCPP's independent Cobalt integration.
 === Unreleased
 
 // tag::unreleased[]
+// end::unreleased[]
+
+[#cobalt-changelog-0-1-0]
+=== webcpp 0.1.0
+
+// tag::0.1.0[]
 * Changed the SPSC demo to report inherited queue data loss.
 * Fixed finite echo cancellation and synchronized peer-reset verification.
 * Added a bounded SDK witness for unsupported Emscripten pipe EOF behavior.
@@ -24,4 +30,4 @@ Changes prepared for WebCPP's independent Cobalt integration.
 * Fixed the shipped Wasm IPv6 UDP protocol constant; native Boost behavior remains documented.
 * Added target configuration, application matrices and Release performance and memory documentation.
 * Changed the shipped Wasm and native SSL functions returning `boost::system::result` to `+[[nodiscard]]+`.
-// end::unreleased[]
+// end::0.1.0[]
